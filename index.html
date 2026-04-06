@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AI Tools Hub — Top 20 für Programmieren, Erstellen & Automatisieren</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#04050A;
+  --bg1:#070B14;
+  --card:rgba(255,255,255,.055);
+  --card-h:rgba(255,255,255,.09);
+  --stroke:rgba(255,255,255,.10);
+  --stroke2:rgba(255,255,255,.18);
+  --text:#F0F2FF;
+  --muted:rgba(240,242,255,.60);
+  --muted2:rgba(240,242,255,.38);
+  --a1:#00E5FF;
+  --a2:#7B5CFF;
+  --a3:#FF3CAC;
+  --good:#00FFA3;
+  --warn:#FFB800;
+  --r12:12px;
+  --r18:18px;
+  --r24:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ── CANVAS BG ── */
+#bg-canvas{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+
+/* ── LAYOUT ── */
+#app{position:relative;z-index:1;min-height:100%;}
+
+/* ── TOPBAR ── */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 32px;
+  background:rgba(4,5,10,.75);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--stroke);
+}
+.brand{display:flex;align-items:center;gap:14px;}
+.brand__icon{
+  width:40px;height:40px;border-radius:12px;
+  background:linear-gradient(135deg,var(--a2),var(--a1));
+  display:grid;place-items:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:13px;
+  box-shadow:0 0 24px rgba(0,229,255,.25);
+}
+.brand__name{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;letter-spacing:-.02em;}
+.brand__sub{font-size:11px;color:var(--muted2);font-weight:500;margin-top:1px;}
+.topbar__right{display:flex;align-items:center;gap:10px;}
+
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:9px 16px;border-radius:999px;
+  border:1px solid var(--stroke);
+  background:rgba(255,255,255,.05);
+  font-size:12px;font-weight:600;color:var(--text);
+  cursor:pointer;
+  transition:all .15s ease;
+  text-decoration:none;
+}
+.pill:hover{border-color:var(--stroke2);background:rgba(255,255,255,.09);}
+.pill--accent{
+  border-color:rgba(0,229,255,.35);
+  background:linear-gradient(135deg,rgba(123,92,255,.25),rgba(0,229,255,.15));
+  color:var(--a1);
+}
+.pill--accent:hover{border-color:rgba(0,229,255,.6);}
+
+/* ── HERO ── */
+.hero{
+  padding:90px 32px 60px;
+  text-align:center;
+  position:relative;
+}
+.hero__kicker{
+  display:inline-block;
+  font-family:'Syne',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--a1);
+  padding:8px 16px;border-radius:999px;
+  border:1px solid rgba(0,229,255,.25);
+  background:rgba(0,229,255,.07);
+  margin-bottom:24px;
+}
+.hero__title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(42px,6vw,80px);
+  font-weight:800;line-height:1.0;
+  letter-spacing:-.04em;
+  margin-bottom:22px;
+}
+.hero__title span{
+  background:linear-gradient(90deg,var(--a2),var(--a1),var(--a3));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero__sub{
+  font-size:clamp(14px,1.5vw,17px);
+  color:var(--muted);font-weight:400;
+  max-width:55ch;margin:0 auto 36px;
+  line-height:1.6;
+}
+.hero__stats{
+  display:flex;align-items:center;justify-content:center;gap:32px;
+  flex-wrap:wrap;margin-top:40px;
+  padding-top:40px;
+  border-top:1px solid var(--stroke);
+}
+.stat{text-align:center;}
+.stat__n{
+  font-family:'Syne',sans-serif;
+  font-size:32px;font-weight:800;
+  background:linear-gradient(135deg,var(--a1),var(--a2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.stat__l{font-size:12px;color:var(--muted2);font-weight:500;margin-top:2px;}
+
+/* ── FILTER ── */
+.filter-wrap{
+  padding:0 32px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;
+  max-width:1280px;margin:0 auto;
+}
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap;}
+.ftab{
+  padding:10px 20px;border-radius:999px;
+  border:1px solid var(--stroke);
+  background:transparent;
+  font-size:13px;font-weight:600;color:var(--muted);
+  cursor:pointer;transition:all .15s ease;
+  font-family:'DM Sans',sans-serif;
+}
+.ftab:hover{border-color:var(--stroke2);color:var(--text);}
+.ftab.active{
+  border-color:rgba(0,229,255,.5);
+  background:linear-gradient(135deg,rgba(123,92,255,.22),rgba(0,229,255,.12));
+  color:var(--a1);
+}
+.search-wrap{position:relative;}
+.search{
+  padding:10px 16px 10px 40px;
+  border-radius:999px;
+  border:1px solid var(--stroke);
+  background:rgba(255,255,255,.05);
+  color:var(--text);
+  font-size:13px;font-weight:500;
+  font-family:'DM Sans',sans-serif;
+  width:240px;
+  transition:all .15s ease;
+  outline:none;
+}
+.search:focus{border-color:rgba(0,229,255,.4);background:rgba(255,255,255,.08);}
+.search::placeholder{color:var(--muted2);}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted2);}
+
+/* ── GRID ── */
+.grid-wrap{
+  padding:0 32px 80px;
+  max-width:1280px;margin:0 auto;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:14px;
+}
+
+/* ── CARD ── */
+.card{
+  border-radius:var(--r24);
+  border:1px solid var(--stroke);
+  background:var(--card);
+  backdrop-filter:blur(12px);
+  padding:22px;
+  position:relative;
+  overflow:hidden;
+  transition:all .2s ease;
+  cursor:pointer;
+}
+.card::before{
+  content:'';position:absolute;inset:0;
+  border-radius:var(--r24);
+  opacity:0;
+  transition:opacity .2s ease;
+  pointer-events:none;
+}
+.card:hover{
+  border-color:var(--stroke2);
+  background:var(--card-h);
+  transform:translateY(-3px);
+  box-shadow:0 20px 50px rgba(0,0,0,.5);
+}
+.card:hover::before{opacity:1;}
+
+/* Kategorie-Farben */
+.card[data-cat="code"]::before{background:radial-gradient(600px at top left,rgba(0,229,255,.08),transparent 60%);}
+.card[data-cat="create"]::before{background:radial-gradient(600px at top left,rgba(255,60,172,.08),transparent 60%);}
+.card[data-cat="auto"]::before{background:radial-gradient(600px at top left,rgba(0,255,163,.08),transparent 60%);}
+
+.card__top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;}
+.card__icon{
+  width:52px;height:52px;border-radius:16px;
+  border:1px solid var(--stroke);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;flex-shrink:0;
+  background:rgba(0,0,0,.25);
+}
+.card__right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+.badge{
+  padding:4px 10px;border-radius:999px;
+  font-size:10px;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.badge--free{background:rgba(0,255,163,.12);color:var(--good);border:1px solid rgba(0,255,163,.22);}
+.badge--pro{background:rgba(255,184,0,.10);color:var(--warn);border:1px solid rgba(255,184,0,.22);}
+.badge--freemium{background:rgba(123,92,255,.12);color:#B09CFF;border:1px solid rgba(123,92,255,.25);}
+
+.fav{
+  background:none;border:none;cursor:pointer;
+  color:var(--muted2);font-size:18px;transition:all .15s ease;
+  line-height:1;padding:0;
+}
+.fav:hover{transform:scale(1.2);}
+.fav.active{color:#FFB800;}
+
+.card__cat{
+  font-size:10px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:6px;
+}
+.card[data-cat="code"] .card__cat{color:var(--a1);}
+.card[data-cat="create"] .card__cat{color:var(--a3);}
+.card[data-cat="auto"] .card__cat{color:var(--good);}
+
+.card__name{
+  font-family:'Syne',sans-serif;
+  font-size:18px;font-weight:800;letter-spacing:-.02em;
+  margin-bottom:8px;
+}
+.card__desc{
+  font-size:13px;color:var(--muted);line-height:1.55;font-weight:400;
+  margin-bottom:16px;
+}
+.card__tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
+.tag{
+  padding:4px 10px;border-radius:8px;
+  font-size:10px;font-weight:600;
+  background:rgba(255,255,255,.07);
+  border:1px solid var(--stroke);
+  color:var(--muted);
+}
+.card__link{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:11px 16px;border-radius:var(--r12);
+  border:1px solid var(--stroke);
+  background:rgba(255,255,255,.05);
+  text-decoration:none;color:var(--text);
+  font-size:13px;font-weight:600;
+  transition:all .15s ease;
+}
+.card__link:hover{border-color:var(--stroke2);background:rgba(255,255,255,.09);}
+.card[data-cat="code"] .card__link:hover{border-color:rgba(0,229,255,.4);color:var(--a1);}
+.card[data-cat="create"] .card__link:hover{border-color:rgba(255,60,172,.4);color:var(--a3);}
+.card[data-cat="auto"] .card__link:hover{border-color:rgba(0,255,163,.4);color:var(--good);}
+
+/* ── SECTION HEADER ── */
+.section-header{
+  padding:60px 32px 28px;
+  max-width:1280px;margin:0 auto;
+}
+.section-header__kicker{
+  font-family:'Syne',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted2);margin-bottom:8px;
+}
+.section-header__title{
+  font-family:'Syne',sans-serif;font-size:clamp(20px,2.5vw,30px);
+  font-weight:800;letter-spacing:-.03em;
+}
+
+/* ── EMPTY STATE ── */
+.empty{
+  grid-column:1/-1;
+  padding:60px 20px;
+  text-align:center;color:var(--muted2);
+  font-size:15px;font-weight:500;
+}
+
+/* ── FOOTER ── */
+footer{
+  padding:28px 32px;
+  border-top:1px solid var(--stroke);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+  color:var(--muted2);font-size:12px;font-weight:500;
+}
+.footer__brand{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--muted);
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .topbar{padding:14px 16px;}
+  .hero{padding:70px 16px 40px;}
+  .filter-wrap,.grid-wrap,.section-header{padding-left:16px;padding-right:16px;}
+  .search{width:100%;}
+  .filter-wrap{flex-direction:column;align-items:stretch;}
+  .hero__stats{gap:20px;}
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.card{animation:fadeUp .4s ease both;}
+.card:nth-child(1){animation-delay:.04s}
+.card:nth-child(2){animation-delay:.08s}
+.card:nth-child(3){animation-delay:.12s}
+.card:nth-child(4){animation-delay:.16s}
+.card:nth-child(5){animation-delay:.20s}
+.card:nth-child(6){animation-delay:.24s}
+.card:nth-child(7){animation-delay:.28s}
+.card:nth-child(8){animation-delay:.32s}
+.card:nth-child(n+9){animation-delay:.36s}
+</style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div id="app">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand__icon">AI</div>
+      <div>
+        <div class="brand__name">AI Tools Hub</div>
+        <div class="brand__sub">Top 20 Tools für Entwickler & Creator</div>
+      </div>
+    </div>
+    <div class="topbar__right">
+      <a class="pill pill--accent" href="#grid">Explore ↓</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__kicker">🚀 Kuratiert 2025</div>
+    <h1 class="hero__title">Die besten <span>AI Tools</span><br/>für Profis</h1>
+    <p class="hero__sub">20 handverlesene KI-Tools für Programmieren, Erstellen und Automatisieren — direkt verlinkt, bewertet und kategorisiert.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a class="pill pill--accent" href="#grid">Alle Tools entdecken</a>
+      <button class="pill" onclick="filterTools('fav')">⭐ Meine Favoriten</button>
+    </div>
+    <div class="hero__stats">
+      <div class="stat"><div class="stat__n">20</div><div class="stat__l">AI Tools</div></div>
+      <div class="stat"><div class="stat__n">3</div><div class="stat__l">Kategorien</div></div>
+      <div class="stat"><div class="stat__n">8</div><div class="stat__l">Free Tools</div></div>
+      <div class="stat"><div class="stat__n">2025</div><div class="stat__l">Aktuell</div></div>
+    </div>
+  </section>
+
+  <!-- FILTER -->
+  <div class="filter-wrap" id="grid">
+    <div class="filter-tabs">
+      <button class="ftab active" onclick="filterTools('all')">Alle (20)</button>
+      <button class="ftab" onclick="filterTools('code')">💻 Programmieren</button>
+      <button class="ftab" onclick="filterTools('create')">🎨 Erstellen</button>
+      <button class="ftab" onclick="filterTools('auto')">⚡ Automatisieren</button>
+      <button class="ftab" onclick="filterTools('fav')">⭐ Favoriten</button>
+    </div>
+    <div class="search-wrap">
+      <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="search" type="text" placeholder="Tool suchen…" id="searchInput" oninput="handleSearch(this.value)"/>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div class="grid-wrap">
+    <div class="grid" id="toolGrid"></div>
+  </div>
+
+  <footer>
+    <div class="footer__brand">AI Tools Hub 2025</div>
+    <div>Alle Links führen zur offiziellen Webseite des jeweiligen Tools.</div>
+  </footer>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// CANVAS BACKGROUND — Partikel + Linien
+// ═══════════════════════════════════════════════
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W,H,particles=[];
+
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;}
+resize();window.addEventListener('resize',()=>{resize();initParticles();});
+
+function initParticles(){
+  particles=[];
+  const n=Math.min(80,Math.floor(W*H/18000));
+  for(let i=0;i<n;i++) particles.push({
+    x:Math.random()*W, y:Math.random()*H,
+    vx:(Math.random()-.5)*.3, vy:(Math.random()-.5)*.3,
+    r:Math.random()*1.5+.5,
+    c:Math.random()<.5?'rgba(0,229,255,':'rgba(123,92,255,',
+    a:Math.random()*.5+.15
+  });
+}
+initParticles();
+
+function drawBg(){
+  ctx.clearRect(0,0,W,H);
+  // Grid lines
+  ctx.strokeStyle='rgba(255,255,255,.025)';ctx.lineWidth=.5;
+  const g=80;
+  for(let x=0;x<W;x+=g){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=g){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  // Glow blobs
+  const grad1=ctx.createRadialGradient(W*.2,H*.2,0,W*.2,H*.2,W*.4);
+  grad1.addColorStop(0,'rgba(123,92,255,.08)');grad1.addColorStop(1,'transparent');
+  ctx.fillStyle=grad1;ctx.fillRect(0,0,W,H);
+  const grad2=ctx.createRadialGradient(W*.8,H*.7,0,W*.8,H*.7,W*.35);
+  grad2.addColorStop(0,'rgba(0,229,255,.06)');grad2.addColorStop(1,'transparent');
+  ctx.fillStyle=grad2;ctx.fillRect(0,0,W,H);
+  // Particles + connections
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;
+    if(p.y<0||p.y>H)p.vy*=-1;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.c+p.a+')';ctx.fill();
+  });
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.strokeStyle=`rgba(0,229,255,${.08*(1-d/120)})`;
+        ctx.lineWidth=.6;ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+
+// ═══════════════════════════════════════════════
+// TOOLS DATA
+// ═══════════════════════════════════════════════
+const TOOLS=[
+  // PROGRAMMIEREN
+  {id:'claude',cat:'code',icon:'🤖',name:'Claude',short:'Anthropic',
+   desc:'Beste KI für komplexen Code, Architektur-Fragen, lange Kontexte und technische Dokus. Ideal für Claude Code im Terminal.',
+   tags:['Code-Review','Architektur','Long Context','API'],badge:'freemium',url:'https://claude.ai'},
+  {id:'cursor',cat:'code',icon:'⚡',name:'Cursor',short:'AI IDE',
+   desc:'VS Code-Fork mit eingebautem Claude/GPT-4. Autocomplete, Inline-Edit, Composer für ganze Features in Sekunden.',
+   tags:['IDE','Autocomplete','Refactoring'],badge:'freemium',url:'https://cursor.sh'},
+  {id:'copilot',cat:'code',icon:'🐙',name:'GitHub Copilot',short:'Microsoft',
+   desc:'Der Standard für Inline-Autovervollständigung. Tief integriert in VS Code, JetBrains, Neovim. Multi-File-Editing mit Workspace.',
+   tags:['VS Code','JetBrains','Inline AI'],badge:'pro',url:'https://github.com/features/copilot'},
+  {id:'bolt',cat:'code',icon:'🔩',name:'Bolt.new',short:'StackBlitz',
+   desc:'Browser-IDE: schreibe Prompts → bekommst eine lauffähige Full-Stack-App. React, Node, Supabase — direkt deploybar.',
+   tags:['Full-Stack','Browser','Deploy'],badge:'freemium',url:'https://bolt.new'},
+  {id:'v0',cat:'code',icon:'🎯',name:'v0.dev',short:'Vercel',
+   desc:'UI-Generierung auf Profi-Niveau. Beschreibe Komponenten, bekomme sauberes React + Tailwind — direkt in dein Projekt kopierbar.',
+   tags:['React','Tailwind','UI Gen'],badge:'freemium',url:'https://v0.dev'},
+  {id:'replit',cat:'code',icon:'🔁',name:'Replit AI',short:'Replit',
+   desc:'Cloud-IDE mit AI-Agent: komplette Apps im Browser ohne Setup. Ghostwriter schreibt Code, erklärt, debuggt.',
+   tags:['Cloud IDE','Agent','Multi-Lang'],badge:'freemium',url:'https://replit.com'},
+  {id:'windsurf',cat:'code',icon:'🏄',name:'Windsurf',short:'Codeium',
+   desc:'Cascade-Agent plant und implementiert mehrere Dateien gleichzeitig. Multi-Step-Coding mit echtem Kontext-Verständnis.',
+   tags:['Agent','Multi-File','Cascade'],badge:'freemium',url:'https://codeium.com/windsurf'},
+
+  // ERSTELLEN
+  {id:'midjourney',cat:'create',icon:'🖼️',name:'Midjourney',short:'Image Gen',
+   desc:'Die kreativste Bild-KI. V6 liefert fotorealistische und künstlerische Outputs. Unschlagbar für Mood Boards, Branding und Assets.',
+   tags:['Images','Prompting','Artistic'],badge:'pro',url:'https://midjourney.com'},
+  {id:'runway',cat:'create',icon:'🎬',name:'Runway',short:'Video Gen',
+   desc:'Gen-3 Alpha: Text-to-Video und Image-to-Video auf Kinoniveau. Motion Brush für präzise Kamera- und Objektbewegungen.',
+   tags:['Video','Motion','Gen-3'],badge:'pro',url:'https://runwayml.com'},
+  {id:'suno',cat:'create',icon:'🎵',name:'Suno',short:'Music Gen',
+   desc:'Vollständige Songs mit Gesang, Lyrics, Instrumenten aus einem Satz. Bis zu 4 Min. pro Song, verschiedene Genres.',
+   tags:['Music','Lyrics','Vocals'],badge:'freemium',url:'https://suno.com'},
+  {id:'eleven',cat:'create',icon:'🔊',name:'ElevenLabs',short:'Voice AI',
+   desc:'Realistischste Text-to-Speech KI. Voice Cloning, dubbing in 29 Sprachen, Sound-Effekte und Geräusch-Generierung.',
+   tags:['Voice','TTS','Cloning'],badge:'freemium',url:'https://elevenlabs.io'},
+  {id:'gamma',cat:'create',icon:'📊',name:'Gamma',short:'Präsentationen',
+   desc:'Präsentationen, Docs und Webseiten aus Prompts in Sekunden. Professionelle Layouts ohne Design-Kenntnisse.',
+   tags:['Präsentationen','Docs','Design'],badge:'freemium',url:'https://gamma.app'},
+  {id:'firefly',cat:'create',icon:'✨',name:'Adobe Firefly',short:'Adobe',
+   desc:'Kommerzielle sichere Bild-KI direkt in Photoshop und Illustrator. Generative Fill, Expand, 3D-to-Image.',
+   tags:['Adobe','Generative Fill','Commercial'],badge:'freemium',url:'https://firefly.adobe.com'},
+  {id:'kling',cat:'create',icon:'🎥',name:'Kling AI',short:'Video Gen',
+   desc:'Chinas stärkste Video-KI: realistische Bewegungen, Gesichter und Physik. Günstigere Alternative zu Runway.',
+   tags:['Video','Realistic','Motion'],badge:'freemium',url:'https://klingai.com'},
+
+  // AUTOMATISIEREN
+  {id:'make',cat:'auto',icon:'⚙️',name:'Make',short:'Workflows',
+   desc:'Visueller Workflow-Builder: verbinde 2000+ Apps per Drag & Drop. Komplexe Automatisierungen ohne Code, ideal mit AI-Modulen.',
+   tags:['No-Code','2000+ Apps','Visual'],badge:'freemium',url:'https://make.com'},
+  {id:'zapier',cat:'auto',icon:'⚡',name:'Zapier',short:'Automatisierung',
+   desc:'Der Klassiker für App-Verbindungen. AI-Zap-Builder erstellt Workflows aus natürlicher Sprache. 7000+ Integrationen.',
+   tags:['7000+ Apps','AI Builder','Enterprise'],badge:'freemium',url:'https://zapier.com'},
+  {id:'n8n',cat:'auto',icon:'🔀',name:'n8n',short:'Open Source',
+   desc:'Self-Hosted Workflow-Automatisierung mit AI-Nodes. Claude, GPT, eigene Modelle integrierbar. Volle Datenkontrolle.',
+   tags:['Open Source','Self-Host','AI Nodes'],badge:'free',url:'https://n8n.io'},
+  {id:'notion',cat:'auto',icon:'📝',name:'Notion AI',short:'Productivity',
+   desc:'AI direkt in deinem Workspace: Zusammenfassen, Schreiben, Datenbanken mit AI-Properties, Q&A über alle deine Docs.',
+   tags:['Workspace','Q&A','Database AI'],badge:'pro',url:'https://notion.so'},
+  {id:'perplexity',cat:'auto',icon:'🔍',name:'Perplexity',short:'Research AI',
+   desc:'KI-Suchmaschine mit echten Quellen. Deep Research analysiert hunderte Quellen. API für Pipelines nutzbar.',
+   tags:['Research','Sources','API'],badge:'freemium',url:'https://perplexity.ai'},
+  {id:'chatgpt',cat:'auto',icon:'💬',name:'ChatGPT',short:'OpenAI',
+   desc:'GPT-4o für Reasoning, Code, Bilder, Voice. Custom GPTs, Actions und Operator-Modus für autonome Task-Ausführung.',
+   tags:['GPT-4o','Custom GPTs','Operator'],badge:'freemium',url:'https://chatgpt.com'},
+];
+
+// ═══════════════════════════════════════════════
+// STATE & FAVORITES
+// ═══════════════════════════════════════════════
+let currentFilter='all';
+let currentSearch='';
+let favs=new Set(JSON.parse(localStorage.getItem('ai_favs')||'[]'));
+
+function saveFavs(){localStorage.setItem('ai_favs',JSON.stringify([...favs]));}
+
+// ═══════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════
+function getFiltered(){
+  return TOOLS.filter(t=>{
+    if(currentFilter==='fav') return favs.has(t.id);
+    if(currentFilter!=='all'&&t.cat!==currentFilter) return false;
+    if(currentSearch){
+      const q=currentSearch.toLowerCase();
+      return t.name.toLowerCase().includes(q)||t.desc.toLowerCase().includes(q)||t.tags.some(tag=>tag.toLowerCase().includes(q));
+    }
+    return true;
+  });
+}
+
+const catLabel={code:'💻 Programmieren',create:'🎨 Erstellen',auto:'⚡ Automatisieren'};
+
+function render(){
+  const grid=document.getElementById('toolGrid');
+  const filtered=getFiltered();
+  if(!filtered.length){
+    grid.innerHTML='<div class="empty">Keine Tools gefunden 😶</div>';
+    return;
+  }
+  grid.innerHTML=filtered.map(t=>`
+    <div class="card" data-cat="${t.cat}" data-id="${t.id}">
+      <div class="card__top">
+        <div class="card__icon">${t.icon}</div>
+        <div class="card__right">
+          <span class="badge badge--${t.badge}">${t.badge==='freemium'?'Freemium':t.badge==='free'?'Free':'Pro'}</span>
+          <button class="fav ${favs.has(t.id)?'active':''}" onclick="toggleFav(event,'${t.id}')" title="Favorit">⭐</button>
+        </div>
+      </div>
+      <div class="card__cat">${catLabel[t.cat]}</div>
+      <div class="card__name">${t.name}</div>
+      <div class="card__desc">${t.desc}</div>
+      <div class="card__tags">${t.tags.map(tag=>`<span class="tag">${tag}</span>`).join('')}</div>
+      <a class="card__link" href="${t.url}" target="_blank" rel="noopener">
+        <span>${t.url.replace('https://','')}</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
+    </div>
+  `).join('');
+}
+
+function filterTools(f){
+  currentFilter=f;
+  document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('active'));
+  const idx={all:0,code:1,create:2,auto:3,fav:4};
+  document.querySelectorAll('.ftab')[idx[f]]?.classList.add('active');
+  render();
+}
+
+function handleSearch(v){
+  currentSearch=v.trim();
+  render();
+}
+
+function toggleFav(e,id){
+  e.stopPropagation();e.preventDefault();
+  favs.has(id)?favs.delete(id):favs.add(id);
+  saveFavs();
+  e.currentTarget.classList.toggle('active',favs.has(id));
+}
+
+// Initial render
+render();
+</script>
+</body>
+</html>
